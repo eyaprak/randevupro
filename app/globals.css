@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Landing: neredeyse siyah antrasit zemin + altin vurgu + krem metin */
+  --color-ink: #0b0b0c;
+  --color-ink-2: #141416;
+  --color-gold: #c8a24b;
+  --color-cream: #f3efe6;
+  /* Admin: kirik beyaz zemin, koyu metin */
+  --color-paper: #faf9f7;
+  --color-paper-2: #f1efea;
+  --color-coal: #1c1b1a;
+
+  --font-display: var(--font-playfair);
+  --font-body: var(--font-inter);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+/* Lightbox yumusak acilis gecisi */
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.lightbox-enter {
+  animation: lightbox-in 0.25s ease-out;
+}
+
+/* sonner — landing (koyu) temasi: krem metin, altin vurgu, keskin kose */
+.toast-dark {
+  background: #141416 !important;
+  color: #f3efe6 !important;
+  border: 1px solid rgba(200, 162, 75, 0.45) !important;
+  border-left: 3px solid #c8a24b !important;
+  border-radius: 2px !important;
+  font-family: var(--font-inter), system-ui, sans-serif !important;
+}
+.toast-dark [data-icon] {
+  color: #c8a24b;
+}
+
+/* sonner — admin (acik) temasi: durum rengine gore ince sol serit */
+.toast-admin {
+  background: #ffffff !important;
+  color: #1c1b1a !important;
+  border: 1px solid #e5e1d8 !important;
+  border-left: 3px solid #c8a24b !important;
+  border-radius: 2px !important;
+  font-family: var(--font-inter), system-ui, sans-serif !important;
+}
+.toast-admin[data-type="success"] {
+  border-left-color: #15803d !important;
+}
+.toast-admin[data-type="error"] {
+  border-left-color: #9f3b2d !important;
+}
+.toast-admin[data-type="info"] {
+  border-left-color: #c8a24b !important;
+}

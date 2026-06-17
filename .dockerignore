@@ -1,0 +1,15 @@
+node_modules
+.next
+.git
+.env
+.env.*
+.gitignore
+.gitattributes
+npm-debug.log*
+screenshots
+tests
+.claude
+*.md
+docker-compose*.yml
+.vscode
+coverage

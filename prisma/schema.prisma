@@ -1,0 +1,80 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum AppointmentStatus {
+  PENDING
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
+
+enum AppointmentSource {
+  WEB
+  ADMIN
+}
+
+model Service {
+  id           Int           @id @default(autoincrement())
+  name         String
+  durationMin  Int
+  priceKurus   Int
+  appointments Appointment[]
+}
+
+model Staff {
+  id           Int           @id @default(autoincrement())
+  name         String
+  specialty    String
+  appointments Appointment[]
+  workingHours WorkingHour[]
+}
+
+model Customer {
+  id           Int           @id @default(autoincrement())
+  name         String
+  phone        String        @unique
+  createdAt    DateTime      @default(now())
+  appointments Appointment[]
+}
+
+model Appointment {
+  id         Int               @id @default(autoincrement())
+  startsAt   DateTime
+  endsAt     DateTime
+  status     AppointmentStatus @default(PENDING)
+  source     AppointmentSource @default(WEB)
+  createdAt  DateTime          @default(now())
+  staffId    Int
+  customerId Int
+  serviceId  Int
+  staff      Staff             @relation(fields: [staffId], references: [id])
+  customer   Customer          @relation(fields: [customerId], references: [id])
+  service    Service           @relation(fields: [serviceId], references: [id])
+
+  @@index([staffId, startsAt])
+  @@index([status, startsAt])
+}
+
+model WorkingHour {
+  id       Int   @id @default(autoincrement())
+  weekday  Int // 0 = Pazar ... 6 = Cumartesi (JS Date.getDay ile ayni)
+  startMin Int // gun ici dakika; 540 = 09:00
+  endMin   Int // 1080 = 18:00
+  staffId  Int
+  staff    Staff @relation(fields: [staffId], references: [id])
+
+  @@unique([staffId, weekday])
+}
+
+model Review {
+  id     Int    @id @default(autoincrement())
+  author String
+  rating Int // 1-5
+  text   String
+}
